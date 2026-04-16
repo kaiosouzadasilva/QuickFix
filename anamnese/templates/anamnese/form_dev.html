@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container" style="max-width: 600px; margin: 3rem auto;">
+    <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Consultoria em <span style="color: #3b82f6;">{{ area|capfirst }}</span></h2>
+    <p style="color: #94a3b8; margin-bottom: 2rem;">Vamos entender o seu objetivo para criar a melhor solução.</p>
+    
+    <form method="POST" style="background: #1e293b; padding: 2rem; border-radius: 15px; border: 1px solid #334155;">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; font-weight: bold; color: #64748b; margin-bottom: 0.5rem;">Qual o principal objetivo do seu projeto?</label>
+            <textarea name="objetivo" placeholder="Ex: Vender mais, automatizar minha empresa..." required style="width: 100%; padding: 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-family: inherit; min-height: 100px; resize: vertical;"></textarea>
+        </div>
+        
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; font-weight: bold; color: #64748b; margin-bottom: 0.5rem;">Quem será o público principal dessa solução?</label>
+            <input type="text" name="publico" placeholder="Ex: Meus funcionários, clientes finais..." required style="width: 100%; padding: 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-family: inherit;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; font-weight: bold; color: #64748b; margin-bottom: 0.5rem;">Você já utiliza algum sistema que precisa ser integrado?</label>
+            <input type="text" name="integracao" placeholder="Ex: WhatsApp, Planilhas, ERP..." style="width: 100%; padding: 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-family: inherit;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; font-weight: bold; color: #64748b; margin-bottom: 0.5rem;">Qual sua expectativa de prazo?</label>
+            <input type="text" name="expectativa" placeholder="Ex: Urgente, até 3 meses..." style="width: 100%; padding: 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-family: inherit;">
+        </div>
+
+        <button type="submit" class="btn-primary" style="background: #3b82f6; color: white; padding: 15px 30px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 1rem; transition: background 0.3s;">
+            Solicitar Orçamento Consultivo →
+        </button>
+    </form>
+</div>
+{% endblock %}

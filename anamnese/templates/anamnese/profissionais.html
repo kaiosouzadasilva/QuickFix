@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 1200px; margin: 3rem auto; padding: 0 2rem;">
+    <div style="text-align: center; margin-bottom: 3rem;">
+        <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">Profissionais Disponíveis</h1>
+        <p style="color: #94a3b8; font-size: 1.1rem;">Nossa equipe especializada pronta para atender</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem;">
+        {% for prof in profissionais %}
+        <div style="background: #1e293b; padding: 2rem; border-radius: 15px; border: 1px solid #334155; text-align: center;">
+            <div style="width: 100px; height: 100px; background: linear-gradient(135deg, #3b82f6, #06b6d4); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: white;">
+                {{ prof.usuario.first_name|slice:":1" }}{{ prof.usuario.last_name|slice:":1" }}
+            </div>
+
+            <h3 style="color: white; font-size: 1.3rem; margin-bottom: 0.3rem;">
+                {{ prof.usuario.first_name }} {{ prof.usuario.last_name }}
+            </h3>
+            
+            <p style="color: #3b82f6; font-weight: bold; margin-bottom: 1rem;">
+                {{ prof.get_especialidade_display }}
+            </p>
+
+            <p style="color: #94a3b8; margin-bottom: 1rem; font-size: 0.9rem;">
+                {{ prof.bio }}
+            </p>
+
+            <div style="display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <div style="font-weight: bold; color: #f59e0b;">
+                    Star {{ prof.rating }} ({{ prof.chamados_resolvidos }} chamados)
+                </div>
+                {% if prof.disponivel %}
+                <div style="background: #10b981; color: white; padding: 0.3rem 0.6rem; border-radius: 20px; font-size: 0.8rem;">
+                    Online
+                </div>
+                {% endif %}
+            </div>
+
+            {% if prof.skills %}
+            <div style="margin-bottom: 1rem;">
+                <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 0.5rem;">Skills Tecnicas:</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;">
+                    <span style="background: #334155; color: white; padding: 0.3rem 0.6rem; border-radius: 12px; font-size: 0.8rem;">
+                        {{ prof.skills }}
+                    </span>
+                </div>
+            </div>
+            {% endif %}
+
+            <a href="{% url 'form_dev' 'manutencao' %}" style="background: #3b82f6; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; display: block; font-weight: bold;">
+                Solicitar Atendimento
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if not profissionais %}
+    <div style="text-align: center; padding: 3rem;">
+        <p style="color: #94a3b8; font-size: 1.1rem;">Nenhum profissional disponível no momento</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

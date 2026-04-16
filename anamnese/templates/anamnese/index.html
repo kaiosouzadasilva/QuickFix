@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section style="text-align: center; padding: 4rem 2rem; background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);">
+    <div style="margin-top: 2rem;">
+        <span style="display: inline-block; background: #3b82f6; color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem; margin-bottom: 1rem;">
+            ⚡ Entrega rápida e qualidade garantida
+        </span>
+        <h1 style="font-size: 3.5rem; margin: 1rem 0; background: linear-gradient(135deg, #3b82f6, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+            Soluções Tecnológicas<br>Rápidas e Eficientes
+        </h1>
+        <p style="color: #94a3b8; font-size: 1.1rem; margin-bottom: 2rem; max-width: 900px; margin-left: auto; margin-right: auto;">
+            Especialistas em manutenção, redes, desenvolvimento web e mobile.<br>Produtos de qualidade e serviços personalizados para sua necessidade.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem;">
+            <a href="{% url 'servicos' %}" style="background: #3b82f6; color: white; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; gap: 0.5rem;">
+                Ver Serviços →
+            </a>
+            <a href="{% url 'profissionais' %}" style="background: white; color: #3b82f6; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; border: 2px solid #3b82f6; display: inline-flex; align-items: center; gap: 0.5rem;">
+                👥 Ver Profissionais
+            </a>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 3rem; max-width: 1000px; margin-left: auto; margin-right: auto;">
+            <div style="background: #1e293b; padding: 2rem; border-radius: 15px; border: 1px solid #334155;">
+                <div style="font-size: 2.5rem; color: #3b82f6; font-weight: bold;">500+</div>
+                <div style="color: #94a3b8;">Clientes Atendidos</div>
+            </div>
+            <div style="background: #1e293b; padding: 2rem; border-radius: 15px; border: 1px solid #334155;">
+                <div style="font-size: 2.5rem; color: #10b981; font-weight: bold;">98%</div>
+                <div style="color: #94a3b8;">Satisfação</div>
+            </div>
+            <div style="background: #1e293b; padding: 2rem; border-radius: 15px; border: 1px solid #334155;">
+                <div style="font-size: 2.5rem; color: #f59e0b; font-weight: bold;">24h</div>
+                <div style="color: #94a3b8;">Suporte Médio</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 4rem 2rem; background: #0f172a;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: white;">
+            Status do Sistema
+        </h2>
+        
+        <div style="background: #e0f2fe; padding: 2rem; border-radius: 15px; margin-bottom: 3rem;">
+            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                <div style="width: 15px; height: 15px; background: #10b981; border-radius: 50%;"></div>
+                <span style="font-weight: bold; color: #1e293b;">Todos os serviços operacionais</span>
+                <span style="background: #10b981; color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.85rem; margin-left: auto;">✓ ONLINE</span>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                <div style="text-align: center;">
+                    <div style="font-size: 1.8rem; font-weight: bold; color: #3b82f6;">{{ profissionais_online }}</div>
+                    <div style="color: #64748b; font-size: 0.9rem;">Técnicos Online</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 1.8rem; font-weight: bold; color: #f59e0b;">15min</div>
+                    <div style="color: #64748b; font-size: 0.9rem;">Tempo Médio</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 1.8rem; font-weight: bold; color: #a78bfa;">{{ projetos_total }}</div>
+                    <div style="color: #64748b; font-size: 0.9rem;">Projetos</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 4rem 2rem;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <span style="background: #3b82f6; color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.85rem; display: inline-block; margin-bottom: 1rem;">Nossos Serviços</span>
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">O que fazemos de melhor</h2>
+            <p style="color: #94a3b8;">Oferecemos soluções completas em tecnologia com qualidade e agilidade</p>
+        </div>
+
+        <div class="grid-areas">
+            <a href="{% url 'form_dev' 'manutencao' %}" style="background: #1e293b; padding: 2rem; border-radius: 15px; text-decoration: none; color: white; border: 1px solid #334155; transition: all 0.3s; display: block; cursor: pointer;">
+                <div style="font-size: 2.5rem; color: #3b82f6; margin-bottom: 1rem;">🔧</div>
+                <h3 style="margin-bottom: 0.5rem; font-size: 1.3rem;">Manutenção de Computadores</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 1rem;">Conserto, upgrade e otimização</p>
+                <span style="background: #334155; color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem;">1-3 dias</span>
+            </a>
+
+            <a href="{% url 'form_dev' 'redes' %}" style="background: #1e293b; padding: 2rem; border-radius: 15px; text-decoration: none; color: white; border: 1px solid #334155; transition: all 0.3s; display: block; cursor: pointer;">
+                <div style="font-size: 2.5rem; color: #10b981; margin-bottom: 1rem;">🌐</div>
+                <h3 style="margin-bottom: 0.5rem; font-size: 1.3rem;">Rede de Computadores</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 1rem;">Instalação e configuração</p>
+                <span style="background: #334155; color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem;">2-5 dias</span>
+            </a>
+
+            <a href="{% url 'form_dev' 'web' %}" style="background: #1e293b; padding: 2rem; border-radius: 15px; text-decoration: none; color: white; border: 1px solid #334155; transition: all 0.3s; display: block; cursor: pointer;">
+                <div style="font-size: 2.5rem; color: #a78bfa; margin-bottom: 1rem;">💻</div>
+                <h3 style="margin-bottom: 0.5rem; font-size: 1.3rem;">Desenvolvimento Web</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 1rem;">Sites moderno e responsivos</p>
+                <span style="background: #334155; color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem;">7-30 dias</span>
+            </a>
+
+            <a href="{% url 'form_dev' 'mobile' %}" style="background: #1e293b; padding: 2rem; border-radius: 15px; text-decoration: none; color: white; border: 1px solid #334155; transition: all 0.3s; display: block; cursor: pointer;">
+                <div style="font-size: 2.5rem; color: #f97316; margin-bottom: 1rem;">📱</div>
+                <h3 style="margin-bottom: 0.5rem; font-size: 1.3rem;">Desenvolvimento Mobile</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 1rem;">Apps iOS e Android</p>
+                <span style="background: #334155; color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem;">15-60 dias</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 4rem 2rem; background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%); color: white; margin: 4rem 0;">
+    <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+        <h2 style="font-size: 2rem; margin-bottom: 1rem;">Por que escolher a Quick Fix?</h2>
+        <p style="margin-bottom: 2rem; opacity: 0.9;">Somos a melhor opção para suas soluções em tecnologia</p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+            <div>
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🔐</div>
+                <h3 style="margin-bottom: 0.5rem;">Garantia Total</h3>
+                <p style="opacity: 0.9;">Todos os serviços e produtos com garantia estendida</p>
+            </div>
+            <div>
+                <div style="font-size: 3rem; margin-bottom: 1rem;">⚡</div>
+                <h3 style="margin-bottom: 0.5rem;">Agilidade</h3>
+                <p style="opacity: 0.9;">Atendimento rápido e prazos que cabem na sua agenda</p>
+            </div>
+            <div>
+                <div style="font-size: 3rem; margin-bottom: 1rem;">⭐</div>
+                <h3 style="margin-bottom: 0.5rem;">Qualidade</h3>
+                <p style="opacity: 0.9;">Profissionais certificados e produtos originais</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 4rem 2rem;">
+    <div style="max-width: 800px; margin: 0 auto; background: linear-gradient(135deg, #3b82f6, #06b6d4); border-radius: 15px; padding: 2rem; text-align: center; color: white;">
+        <h2 style="font-size: 1.8rem; margin-bottom: 1rem;">Pronto para começar?</h2>
+        <p style="margin-bottom: 2rem; opacity: 0.9;">Faça login ou cadastre-se para solicitar orçamentos personalizados</p>
+        
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard_cliente' %}" style="background: white; color: #3b82f6; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: bold;">
+                    Ir para Dashboard →
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}" style="background: white; color: #3b82f6; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: bold;">
+                    Acessar Área do Cliente →
+                </a>
+                <a href="{% url 'registro' %}" style="background: transparent; color: white; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; border: 2px solid white;">
+                    Ver Dashboard Kanban
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

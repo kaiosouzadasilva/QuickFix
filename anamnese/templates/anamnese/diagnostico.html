@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="diagnostico-container" style="max-width: 700px; margin: 3rem auto;">
+    <div class="header-success" style="text-align: center; margin-bottom: 3rem;">
+        <i class="fas fa-check-circle" style="font-size: 4rem; color: #10b981; margin-bottom: 1rem;"></i>
+        <h2 style="font-size: 2.5rem; color: #10b981; margin-bottom: 0.5rem;">Diagnóstico Recebido!</h2>
+        <p style="color: #94a3b8;">Seu projeto foi registrado com sucesso.</p>
+    </div>
+
+    <div class="card-diagnostico" style="background: #1e293b; padding: 2rem; border-radius: 15px; border: 1px solid #334155; margin-bottom: 2rem;">
+        <h3 style="font-size: 1.8rem; color: #3b82f6; margin-bottom: 1rem;">{{ titulo_entrega }}</h3>
+        <p style="color: #94a3b8; margin-bottom: 1.5rem;">Analisamos seu pedido para <strong style="color: #e2e8f0;">{{ projeto.get_area_display }}</strong> (<strong>ID: #{{ projeto.id }}</strong>).</p>
+        
+        <div class="valor-agregado" style="background: #0f172a; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem; border-left: 4px solid #3b82f6;">
+            <h4 style="color: #3b82f6; margin-bottom: 1rem;">✨ O que entregaremos:</h4>
+            <ul style="list-style: none;">
+                {% for item in beneficios %}
+                    <li style="color: #e2e8f0; margin-bottom: 0.8rem; display: flex; align-items: flex-start;">
+                        <i class="fas fa-star" style="color: #3b82f6; margin-right: 0.8rem; margin-top: 0.3rem;"></i>
+                        <span>{{ item }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="cta-section" style="background: #0f172a; padding: 1.5rem; border-radius: 10px; text-align: center;">
+            <p style="color: #94a3b8; margin-bottom: 1.5rem;">
+                Seu projeto está agora no nosso <strong style="color: #3b82f6;">Quadro de Análise</strong>. Nossos especialistas entrarão em contacto para definir o cronograma e investimento final.
+            </p>
+            <button class="btn-primary" style="background: #3b82f6; color: white; padding: 15px 30px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem;">
+                Falar com Consultor Agora 📞
+            </button>
+        </div>
+
+        <div style="margin-top: 2rem; text-align: center;">
+            <a href="{% url 'escolha_area' %}" style="color: #3b82f6; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-arrow-left"></i> Voltar aos Serviços
+            </a>
+        </div>
+    </div>
+
+    <div style="background: #a78bfa; padding: 1rem; border-radius: 10px; text-align: left;">
+        <p style="color: #1e1b4b; margin: 0;">
+            <strong>📋 Detalhes do seu projeto:</strong><br>
+            Status: <strong>{{ projeto.get_status_display }}</strong><br>
+            Data de criação: <strong>{{ projeto.data_criacao|date:"d/m/Y H:i" }}</strong>
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 1200px; margin: 3rem auto; padding: 0 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+        <h1 style="font-size: 2.5rem;">Bem-vindo ao Sistema de Anamnese TI</h1>
+        {% if user.is_authenticated %}
+        <a href="{% url 'logout' %}" style="background: #dc2626; color: white; padding: 12px 30px; border-radius: 8px; text-decoration: none;">
+            Sair
+        </a>
+        {% endif %}
+    </div>
+
+    <p style="color: #94a3b8; margin-bottom: 3rem; font-size: 1.1rem;">Selecione uma área abaixo para iniciar uma nova análise de serviço</p>
+
+    <div class="grid-areas">
+        {% for area, descricao in areas %}
+        <a href="{% url 'form_dev' area %}" style="background: #1e293b; padding: 2rem; border-radius: 15px; border: 1px solid #334155; text-decoration: none; color: white; transition: all 0.3s; display: flex; flex-direction: column;">
+            <div style="font-size: 2rem; margin-bottom: 1rem;">
+                {% if area == 'manutencao' %}🔧
+                {% elif area == 'redes' %}🌐
+                {% elif area == 'web' %}💻
+                {% elif area == 'mobile' %}📱
+                {% endif %}
+            </div>
+            <h3 style="margin-bottom: 0.5rem; font-size: 1.2rem;">
+                {% if area == 'manutencao' %}Manutenção de Computadores
+                {% elif area == 'redes' %}Rede de Computadores
+                {% elif area == 'web' %}Desenvolvimento Web
+                {% elif area == 'mobile' %}Desenvolvimento Mobile
+                {% endif %}
+            </h3>
+            <p style="color: #94a3b8; flex-grow: 1; margin-bottom: 1rem;">
+                {{ descricao }}
+            </p>
+            <button style="background: #3b82f6; color: white; padding: 10px; border-radius: 8px; border: none; cursor: pointer; font-weight: bold;">
+                + Iniciar Anamnese
+            </button>
+        </a>
+        {% endfor %}
+    </div>
+
+    <div style="margin-top: 4rem; padding: 2rem; background: #1e293b; border-radius: 15px; border: 1px solid #334155;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+            <div>
+                <button style="background: #3b82f6; color: white; padding: 15px 30px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 1rem;">
+                    + Nova Anamnese Completa
+                </button>
+            </div>
+            <div>
+                <a href="{% url 'dashboard_cliente' %}" style="background: #334155; color: white; padding: 15px 30px; border-radius: 8px; text-decoration: none; display: inline-block; font-weight: bold; cursor: pointer;">
+                    📊 Dashboard Kanban
+                </a>
+            </div>
+            <div>
+                <a href="{% url 'profissionais' %}" style="background: #334155; color: white; padding: 15px 30px; border-radius: 8px; text-decoration: none; display: inline-block; font-weight: bold; cursor: pointer;">
+                    👥 Ver Profissionais
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {% if projetos %}
+    <div style="margin-top: 4rem;">
+        <h2 style="font-size: 1.8rem; margin-bottom: 2rem;">Anamneses Recentes</h2>
+        <div class="grid-areas">
+            {% for projeto in projetos|slice:":3" %}
+            <div style="background: #1e293b; padding: 2rem; border-radius: 15px; border-left: 4px solid #3b82f6;">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                    <h3 style="color: white; font-size: 1.2rem;">{{ projeto.get_area_display }}</h3>
+                    <span style="background: #dc2626; color: white; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem;">
+                        {{ projeto.get_status_display }}
+                    </span>
+                </div>
+                <p style="color: #94a3b8; margin-bottom: 1rem; font-size: 0.9rem;">
+                    Realizado em {{ projeto.data_criacao|date:"d/m/Y H:i" }}
+                </p>
+                <a href="{% url 'diagnostico' projeto.id %}" style="background: #3b82f6; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; display: inline-block; font-weight: bold;">
+                    Ver Resultado →
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    .grid-areas {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+</style>
+{% endblock %}
