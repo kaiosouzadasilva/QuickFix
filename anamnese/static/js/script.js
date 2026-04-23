@@ -50,6 +50,50 @@ document.addEventListener('DOMContentLoaded', function() {
                 chatMessages.appendChild(botMsg);
                 chatMessages.scrollTop = chatMessages.scrollHeight;
             }, 500);
-        }
     }
+});
+
+// Funcionalidade das estrelas de avaliação
+document.addEventListener('DOMContentLoaded', function() {
+    const starLabels = document.querySelectorAll('label[for^="star"]');
+    
+    starLabels.forEach(label => {
+        label.addEventListener('click', function() {
+            const value = this.previousElementSibling.value;
+            const projetoId = this.id.split('_')[1];
+            const stars = document.querySelectorAll(`label[for*="_${projetoId}"]`);
+            
+            stars.forEach((star, index) => {
+                if (index < value) {
+                    star.style.color = '#fbbf24';
+                    star.textContent = '★';
+                } else {
+                    star.style.color = '#374151';
+                    star.textContent = '☆';
+                }
+            });
+        });
+        
+        label.addEventListener('mouseover', function() {
+            const value = this.previousElementSibling.value;
+            const projetoId = this.id.split('_')[1];
+            const stars = document.querySelectorAll(`label[for*="_${projetoId}"]`);
+            
+            stars.forEach((star, index) => {
+                if (index < value) {
+                    star.style.color = '#fbbf24';
+                    star.style.transform = 'scale(1.2)';
+                }
+            });
+        });
+        
+        label.addEventListener('mouseout', function() {
+            const projetoId = this.id.split('_')[1];
+            const stars = document.querySelectorAll(`label[for*="_${projetoId}"]`);
+            
+            stars.forEach(star => {
+                star.style.transform = 'scale(1)';
+            });
+        });
+    });
 });

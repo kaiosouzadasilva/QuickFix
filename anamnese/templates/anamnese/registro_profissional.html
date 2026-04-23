@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 3rem auto; padding: 0 2rem;">
+    <div style="text-align: center; margin-bottom: 3rem;">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">👨‍💻</div>
+        <h1 style="font-size: 2rem; margin-bottom: 1rem;">Cadastro de Profissional</h1>
+        <p style="color: #94a3b8;">Preencha seus dados para se cadastrar como profissional na plataforma.</p>
+    </div>
+
+    {% if erro %}
+    <div style="background: #fee2e2; color: #991b1b; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border-left: 4px solid #dc2626;">
+        {{ erro }}
+    </div>
+    {% endif %}
+
+    <form method="POST" style="background: #1e293b; padding: 2rem; border-radius: 15px; border: 1px solid #334155;">
+        {% csrf_token %}
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; color: #64748b; font-weight: bold; margin-bottom: 0.5rem;">Nome Completo *</label>
+            <input type="text" name="nome_completo" placeholder="Seu nome completo" required style="width: 100%; padding: 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-family: inherit;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; color: #64748b; font-weight: bold; margin-bottom: 0.5rem;">E-mail *</label>
+            <input type="email" name="email" placeholder="seu@email.com" required style="width: 100%; padding: 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-family: inherit;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; color: #64748b; font-weight: bold; margin-bottom: 0.5rem;">Especialidade *</label>
+            <select name="especialidade" required style="width: 100%; padding: 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-family: inherit;">
+                <option value="">Selecione sua especialidade</option>
+                <option value="MANUTENCAO">Manutenção Hardware</option>
+                <option value="REDES">Redes de Computadores</option>
+                <option value="WEB">Desenvolvimento Web</option>
+                <option value="MOBILE">Desenvolvimento Mobile</option>
+            </select>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; color: #64748b; font-weight: bold; margin-bottom: 0.5rem;">Biografia *</label>
+            <textarea name="bio" placeholder="Conte um pouco sobre você e sua experiência..." required rows="4" style="width: 100%; padding: 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-family: inherit; resize: vertical;"></textarea>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; color: #64748b; font-weight: bold; margin-bottom: 0.5rem;">Habilidades (separadas por vírgula)</label>
+            <input type="text" name="skills" placeholder="Ex: Python, Django, HTML, CSS..." style="width: 100%; padding: 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-family: inherit;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; color: #64748b; font-weight: bold; margin-bottom: 0.5rem;">WhatsApp Profissional</label>
+            <input type="text" name="whatsapp" placeholder="(00) 00000-0000" style="width: 100%; padding: 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-family: inherit;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; color: #64748b; font-weight: bold; margin-bottom: 0.5rem;">Instagram Comercial</label>
+            <input type="text" name="instagram" placeholder="@seu_instagram" style="width: 100%; padding: 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-family: inherit;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; color: #64748b; font-weight: bold; margin-bottom: 0.5rem;">LinkedIn</label>
+            <input type="url" name="linkedin" placeholder="https://linkedin.com/in/seu-perfil" style="width: 100%; padding: 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-family: inherit;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; color: #64748b; font-weight: bold; margin-bottom: 0.5rem;">Portfólio/Site</label>
+            <input type="url" name="portfolio" placeholder="https://seu-site.com" style="width: 100%; padding: 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-family: inherit;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; color: #64748b; font-weight: bold; margin-bottom: 0.5rem;">E-mail Profissional Adicional</label>
+            <input type="email" name="email_profissional" placeholder="contato@empresa.com" style="width: 100%; padding: 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-family: inherit;">
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; color: #64748b; font-weight: bold; margin-bottom: 0.5rem;">Senha *</label>
+            <input type="password" name="senha" placeholder="Crie uma senha segura" required style="width: 100%; padding: 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-family: inherit;">
+        </div>
+
+        <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 1.5rem;">
+            Ao continuar, você concorda com nossos termos de serviço e política de privacidade.
+        </p>
+
+        <button type="submit" style="background: #3b82f6; color: white; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 1rem;">
+            Cadastrar como Profissional
+        </button>
+    </form>
+</div>
+{% endblock %}

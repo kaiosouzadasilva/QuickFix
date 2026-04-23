@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
+from django.db.models import Avg
 from .models import Projeto, Profissional
 
 def index(request):
@@ -98,6 +99,11 @@ def registro(request):
     
     return render(request, 'anamnese/registro.html')
 
+def logout_view(request):
+    """Logout do cliente"""
+    logout(request)
+    return redirect('index')
+
 def login_view(request):
     """Login do cliente"""
     if request.method == 'POST':
@@ -114,10 +120,51 @@ def login_view(request):
     
     return render(request, 'anamnese/login.html')
 
-def logout_view(request):
-    """Logout do cliente"""
-    logout(request)
-    return redirect('index')
+def registro_profissional(request):
+    """Registro de novo profissional"""
+    if request.method == 'POST':
+        nome_completo = request.POST.get('nome_completo')
+        email = request.POST.get('email')
+        especialidade = request.POST.get('especialidade')
+        bio = request.POST.get('bio')
+        skills = request.POST.get('skills')
+        whatsapp = request.POST.get('whatsapp')
+        instagram = request.POST.get('instagram')
+        linkedin = request.POST.get('linkedin')
+        portfolio = request.POST.get('portfolio')
+        email_profissional = request.POST.get('email_profissional')
+        senha = request.POST.get('senha')
+        
+        if User.objects.filter(email=email).exists():
+            return render(request, 'anamnese/registro_profissional.html', {'erro': 'Email já cadastrado'})
+        
+        primeiro_nome = nome_completo.split()[0]
+        ultimo_nome = ' '.join(nome_completo.split()[1:]) if len(nome_completo.split()) > 1 else ''
+        
+        user = User.objects.create_user(
+            username=email,
+            email=email,
+            password=senha,
+            first_name=primeiro_nome,
+            last_name=ultimo_nome
+        )
+        
+        profissional = Profissional.objects.create(
+            usuario=user,
+            especialidade=especialidade,
+            bio=bio,
+            skills=skills,
+            whatsapp=whatsapp,
+            instagram=instagram,
+            linkedin=linkedin,
+            portfolio=portfolio,
+            email_profissional=email_profissional,
+        )
+        
+        login(request, user)
+        return redirect('dashboard_profissional')  # Assumindo que haverá um dashboard para profissional
+    
+    return render(request, 'anamnese/registro_profissional.html')
 
 @login_required(login_url='login')
 def dashboard_cliente(request):
@@ -130,6 +177,7 @@ def dashboard_cliente(request):
         'em_analise': meus_projetos.filter(status='ANALISE').count(),
         'em_andamento': meus_projetos.filter(status='ANDAMENTO').count(),
         'concluidos': meus_projetos.filter(status='CONCLUIDO').count(),
+        'projetos_concluidos': meus_projetos.filter(status='CONCLUIDO'),
     }
     return render(request, 'anamnese/dashboard_cliente.html', context)
 
@@ -183,7 +231,29 @@ def resultado_diagnostico(request, projeto_id):
             "Otimização de performance e segurança de dados."
         ]
     }
-    return render(request, 'anamnese/diagnostico.html', context)
+@login_required(login_url='login')
+def avaliar_projeto(request, projeto_id):
+    """Avaliar projeto concluído"""
+    projeto = get_object_or_404(Projeto, id=projeto_id, cliente=request.user, status='CONCLUIDO')
+    
+    if request.method == 'POST':
+        avaliacao = request.POST.get('avaliacao')
+        comentario = request.POST.get('comentario')
+        
+        if avaliacao:
+            projeto.avaliacao_cliente = int(avaliacao)
+            projeto.comentario_cliente = comentario
+            projeto.save()
+            
+            # Atualizar rating do profissional
+            if projeto.profissional_atribuido:
+                profissional = projeto.profissional_atribuido
+                projetos_avaliados = Projeto.objects.filter(profissional_atribuido=profissional, status='CONCLUIDO', avaliacao_cliente__isnull=False)
+                novo_rating = projetos_avaliados.aggregate(Avg('avaliacao_cliente'))['avaliacao_cliente__avg'] or 5.0
+                profissional.rating = round(novo_rating, 1)
+                profissional.save()
+    
+    return redirect('dashboard_cliente')
 
 # Funções auxiliares
 def calcular_complexidade(objetivo, publico, integracao):

@@ -60,24 +60,49 @@
         </div>
     </div>
 
-    {% if projetos %}
+    {% if projetos_concluidos %}
     <div style="margin-top: 4rem;">
-        <h2 style="font-size: 1.8rem; margin-bottom: 2rem;">Anamneses Recentes</h2>
+        <h2 style="font-size: 1.8rem; margin-bottom: 2rem;">Projetos Concluídos - Avalie o Serviço</h2>
         <div class="grid-areas">
-            {% for projeto in projetos|slice:":3" %}
-            <div style="background: #1e293b; padding: 2rem; border-radius: 15px; border-left: 4px solid #3b82f6;">
+            {% for projeto in projetos_concluidos %}
+            <div style="background: #1e293b; padding: 2rem; border-radius: 15px; border-left: 4px solid #10b981;">
                 <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
                     <h3 style="color: white; font-size: 1.2rem;">{{ projeto.get_area_display }}</h3>
-                    <span style="background: #dc2626; color: white; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem;">
-                        {{ projeto.get_status_display }}
+                    <span style="background: #10b981; color: white; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem;">
+                        Concluído
                     </span>
                 </div>
                 <p style="color: #94a3b8; margin-bottom: 1rem; font-size: 0.9rem;">
-                    Realizado em {{ projeto.data_criacao|date:"d/m/Y H:i" }}
+                    Finalizado em {{ projeto.data_atualizacao|date:"d/m/Y H:i" }}
                 </p>
-                <a href="{% url 'diagnostico' projeto.id %}" style="background: #3b82f6; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; display: inline-block; font-weight: bold;">
-                    Ver Resultado →
-                </a>
+                {% if projeto.avaliacao_cliente %}
+                <div style="margin-bottom: 1rem;">
+                    <p style="color: #94a3b8; font-size: 0.9rem;">Sua avaliação:</p>
+                    <div style="color: #fbbf24;">
+                        {% for i in "12345" %}
+                            {% if forloop.counter <= projeto.avaliacao_cliente %}★{% else %}☆{% endif %}
+                        {% endfor %}
+                    </div>
+                    {% if projeto.comentario_cliente %}
+                    <p style="color: #94a3b8; font-size: 0.8rem; margin-top: 0.5rem;">"{{ projeto.comentario_cliente }}"</p>
+                    {% endif %}
+                </div>
+                {% else %}
+                <form method="POST" action="{% url 'avaliar_projeto' projeto.id %}" style="margin-bottom: 1rem;">
+                    {% csrf_token %}
+                    <label style="color: #94a3b8; font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">Avalie o serviço (1-5 estrelas):</label>
+                    <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                        {% for i in "12345" %}
+                        <input type="radio" name="avaliacao" value="{{ i }}" id="star{{ i }}_{{ projeto.id }}" style="display: none;">
+                        <label for="star{{ i }}_{{ projeto.id }}" style="color: #374151; font-size: 1.5rem; cursor: pointer;">☆</label>
+                        {% endfor %}
+                    </div>
+                    <textarea name="comentario" placeholder="Deixe um comentário (opcional)" rows="3" style="width: 100%; padding: 8px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: white; font-family: inherit; resize: vertical; margin-bottom: 1rem;"></textarea>
+                    <button type="submit" style="background: #10b981; color: white; padding: 8px 16px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">
+                        Enviar Avaliação
+                    </button>
+                </form>
+                {% endif %}
             </div>
             {% endfor %}
         </div>

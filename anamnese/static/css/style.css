@@ -1,9 +1,12 @@
 :root {
-    --card-dark: #1e293b;
+    --card-dark: linear-gradient(135deg, #1e293b 0%, #334155 100%);
     --accent-blue: #3b82f6;
-    --bg-dark: #0f172a;
+    --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    --bg-dark: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
     --text-light: #e2e8f0;
     --border-color: #334155;
+    --glow-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
 * {
@@ -17,6 +20,13 @@ body {
     background: var(--bg-dark);
     color: var(--text-light);
     line-height: 1.6;
+    overflow-x: hidden;
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .navbar {
@@ -26,7 +36,12 @@ body {
     justify-content: space-between;
     align-items: center;
     border-bottom: 2px solid var(--accent-blue);
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: all 0.3s ease;
 }
 
 .navbar .logo {
@@ -77,15 +92,32 @@ body {
     text-decoration: none;
     color: white;
     text-align: center;
-    transition: transform 0.3s;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     border: 1px solid var(--border-color);
     cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+.card:hover::before {
+    left: 100%;
 }
 
 .card:hover {
-    transform: translateY(-10px);
+    transform: translateY(-15px) scale(1.02);
     border-color: var(--accent-blue);
-    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2);
+    box-shadow: var(--glow-shadow), var(--card-shadow);
 }
 
 .card i { 
@@ -124,7 +156,7 @@ form textarea:focus, form input:focus {
 }
 
 .btn-primary {
-    background: var(--accent-blue);
+    background: var(--accent-gradient);
     color: white;
     padding: 15px 30px;
     border: none;
@@ -133,12 +165,30 @@ form textarea:focus, form input:focus {
     cursor: pointer;
     width: 100%;
     margin-top: 20px;
-    transition: background 0.3s;
-    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+    left: 100%;
 }
 
 .btn-primary:hover {
-    background: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
 }
 
 #chat-window {

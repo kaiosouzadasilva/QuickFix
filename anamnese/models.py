@@ -17,6 +17,13 @@ class Profissional(models.Model):
     rating = models.FloatField(default=5.0)
     chamados_resolvidos = models.IntegerField(default=0)
     disponivel = models.BooleanField(default=True)
+    
+    # Novos campos para contato
+    whatsapp = models.CharField(max_length=20, blank=True, null=True, help_text="Número do WhatsApp profissional")
+    instagram = models.CharField(max_length=100, blank=True, null=True, help_text="Instagram comercial")
+    linkedin = models.URLField(blank=True, null=True, help_text="Perfil do LinkedIn")
+    portfolio = models.URLField(blank=True, null=True, help_text="Site ou portfólio")
+    email_profissional = models.EmailField(blank=True, null=True, help_text="Email profissional adicional")
 
     def __str__(self):
         return self.usuario.get_full_name() or self.usuario.username
@@ -62,6 +69,10 @@ class Projeto(models.Model):
     valor_maximo = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     data_criacao = models.DateTimeField(auto_now_add=True)
     data_atualizacao = models.DateTimeField(auto_now=True)
+    
+    # Avaliação do cliente
+    avaliacao_cliente = models.IntegerField(null=True, blank=True, choices=[(i, f"{i} estrelas") for i in range(1, 6)], help_text="Avaliação de 1 a 5 estrelas")
+    comentario_cliente = models.TextField(blank=True, null=True, help_text="Comentário do cliente sobre o serviço")
 
     def __str__(self):
         return f"{self.area} - {self.cliente.username}"

@@ -23,6 +23,7 @@
                 <a href="{% url 'dashboard_cliente' %}" style="color: #3b82f6; font-weight: bold;">👤 {{ user.first_name|default:user.username }}</a>
                 <a href="{% url 'logout' %}" class="btn-cliente">Sair</a>
             {% else %}
+                <a href="{% url 'registro_profissional' %}">Seja um Profissional</a>
                 <a href="{% url 'login' %}" class="btn-cliente">Área do Cliente</a>
             {% endif %}
         </div>

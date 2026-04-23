@@ -1,4 +1,8 @@
 Django==6.0.4
-pillow==10.0.0
+# pillow==10.0.0
 python-dotenv==1.0.0
 requests==2.31.0
+
+python manage.py migrate
+
+python manage.py runserver
