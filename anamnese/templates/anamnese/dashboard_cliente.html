@@ -60,21 +60,120 @@
         </div>
     </div>
 
-    {% if projetos_concluidos %}
+    {% if projetos %}
     <div style="margin-top: 4rem;">
-        <h2 style="font-size: 1.8rem; margin-bottom: 2rem;">Projetos Concluídos - Avalie o Serviço</h2>
+        <h2 style="font-size: 1.8rem; margin-bottom: 2rem;">Suas Ordens de Serviço</h2>
         <div class="grid-areas">
-            {% for projeto in projetos_concluidos %}
-            <div style="background: #1e293b; padding: 2rem; border-radius: 15px; border-left: 4px solid #10b981;">
+            {% for projeto in projetos %}
+            <div style="background: #1e293b; padding: 2rem; border-radius: 15px; border: 1px solid #334155;">
                 <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
-                    <h3 style="color: white; font-size: 1.2rem;">{{ projeto.get_area_display }}</h3>
-                    <span style="background: #10b981; color: white; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem;">
-                        Concluído
+                    <h3 style="color: white; font-size: 1.2rem;">OS-{{ projeto.id }} - {{ projeto.get_area_display }}</h3>
+                    <span style="background: 
+                        {% if projeto.status == 'RECEBIDO' %}#f59e0b
+                        {% elif projeto.status == 'AGUARDANDO_ANALISE' %}#3b82f6
+                        {% elif projeto.status == 'EM_ANDAMENTO' %}#f59e0b
+                        {% elif projeto.status == 'CONCLUIDO' %}#10b981
+                        {% endif %}; 
+                        color: white; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem;">
+                        {{ projeto.get_status_display }}
                     </span>
                 </div>
+                
+                <!-- Timeline de Status -->
+                <div style="margin-bottom: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <span style="color: #94a3b8; font-size: 0.8rem;">Progresso:</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <div style="flex: 1; height: 4px; background: #334155; border-radius: 2px; position: relative;">
+                            <div style="position: absolute; top: 0; left: 0; height: 100%; background: 
+                                {% if projeto.status == 'RECEBIDO' %}#f59e0b
+                                {% elif projeto.status == 'AGUARDANDO_ANALISE' %}#3b82f6
+                                {% elif projeto.status == 'EM_ANDAMENTO' %}#f59e0b
+                                {% elif projeto.status == 'CONCLUIDO' %}#10b981
+                                {% endif %}; 
+                                width: 
+                                {% if projeto.status == 'RECEBIDO' %}25%
+                                {% elif projeto.status == 'AGUARDANDO_ANALISE' %}50%
+                                {% elif projeto.status == 'EM_ANDAMENTO' %}75%
+                                {% elif projeto.status == 'CONCLUIDO' %}100%
+                                {% endif %}; 
+                                border-radius: 2px; transition: width 0.3s;">
+                            </div>
+                        </div>
+                        <span style="color: #94a3b8; font-size: 0.7rem;">
+                            {% if projeto.status == 'RECEBIDO' %}25%
+                            {% elif projeto.status == 'AGUARDANDO_ANALISE' %}50%
+                            {% elif projeto.status == 'EM_ANDAMENTO' %}75%
+                            {% elif projeto.status == 'CONCLUIDO' %}100%
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+                        <span style="color: #94a3b8; font-size: 0.7rem;">Recebido</span>
+                        <span style="color: #94a3b8; font-size: 0.7rem;">Análise</span>
+                        <span style="color: #94a3b8; font-size: 0.7rem;">Execução</span>
+                        <span style="color: #94a3b8; font-size: 0.7rem;">Concluído</span>
+                    </div>
+                </div>
+                
                 <p style="color: #94a3b8; margin-bottom: 1rem; font-size: 0.9rem;">
-                    Finalizado em {{ projeto.data_atualizacao|date:"d/m/Y H:i" }}
+                    Criado em {{ projeto.data_criacao|date:"d/m/Y H:i" }}
                 </p>
+                
+                {% if projeto.status == 'CONCLUIDO' and projeto.laudo_tecnico %}
+                <!-- QR Code e Vídeo -->
+                <div style="margin-bottom: 1rem; padding: 1rem; background: #0f172a; border-radius: 8px;">
+                    <h4 style="color: white; font-size: 1rem; margin-bottom: 0.5rem;">Laudo Técnico Disponível</h4>
+                    {% if projeto.laudo_tecnico.url_video_evidencia %}
+                    <div style="margin-bottom: 1rem;">
+                        <a href="{{ projeto.laudo_tecnico.url_video_evidencia }}" target="_blank" style="color: #3b82f6; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-play-circle"></i>
+                            Ver Vídeo de Evidência
+                        </a>
+                    </div>
+                    <!-- Placeholder para QR Code -->
+                    <div style="display: inline-block; padding: 1rem; background: white; border-radius: 8px; margin-bottom: 1rem;">
+                        <div style="width: 80px; height: 80px; background: #000; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.7rem; text-align: center;">
+                            QR Code<br>Placeholder
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% if projeto.laudo_tecnico.arquivo_word %}
+                    <div>
+                        <a href="{{ projeto.laudo_tecnico.arquivo_word.url }}" download style="color: #10b981; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-download"></i>
+                            Baixar Laudo (.docx)
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+                
+                <!-- Dicas de Conservação -->
+                <div style="margin-bottom: 1rem; padding: 1rem; background: #0f172a; border-radius: 8px;">
+                    <h4 style="color: white; font-size: 1rem; margin-bottom: 0.5rem;">💡 Dicas de Conservação</h4>
+                    <div style="color: #94a3b8; font-size: 0.8rem;">
+                        {% if projeto.area == 'MANUTENCAO' %}
+                        <p>• Mantenha o sistema atualizado</p>
+                        <p>• Faça backup regularmente</p>
+                        <p>• Limpe o computador mensalmente</p>
+                        {% elif projeto.area == 'REDES' %}
+                        <p>• Monitore o tráfego de rede</p>
+                        <p>• Atualize firmwares regularmente</p>
+                        <p>• Use senhas fortes nos dispositivos</p>
+                        {% elif projeto.area == 'WEB' %}
+                        <p>• Atualize frameworks e bibliotecas</p>
+                        <p>• Monitore vulnerabilidades de segurança</p>
+                        <p>• Faça backup do banco de dados</p>
+                        {% elif projeto.area == 'MOBILE' %}
+                        <p>• Mantenha apps atualizados</p>
+                        <p>• Use autenticação biométrica</p>
+                        <p>• Faça backup dos dados móveis</p>
+                        {% endif %}
+                    </div>
+                </div>
+                
                 {% if projeto.avaliacao_cliente %}
                 <div style="margin-bottom: 1rem;">
                     <p style="color: #94a3b8; font-size: 0.9rem;">Sua avaliação:</p>

@@ -19,4 +19,6 @@ urlpatterns = [
     path('cliente/nova-anamnese/', views.escolha_area, name='escolha_area'),
     path('cliente/consultoria/<str:area_tipo>/', views.questionario_dev, name='form_dev'),
     path('cliente/diagnostico/<int:projeto_id>/', views.resultado_diagnostico, name='diagnostico'),
+    path('consultor/', views.consultor, name='consultor'),
+    path('profissional/dashboard/', views.dashboard_profissional, name='dashboard_profissional'),
 ]

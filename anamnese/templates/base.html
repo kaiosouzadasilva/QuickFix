@@ -17,6 +17,7 @@
         </div>
         <div class="menu">
             <a href="{% url 'servicos' %}">Serviços</a>
+            <a href="{% url 'consultor' %}">Consultor</a>
             <a href="{% url 'profissionais' %}">Profissionais</a>
             <a href="{% url 'index' %}#sobre">Sobre</a>
             {% if user.is_authenticated %}

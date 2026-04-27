@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 1200px; margin: 3rem auto; display: grid; grid-template-columns: minmax(300px, 360px) 1fr; gap: 2rem;">
+    <aside style="background: #1e293b; padding: 2rem; border-radius: 20px; border: 1px solid #334155;">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="width: 64px; height: 64px; border-radius: 50%; background: #3b82f6; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: white;">🧑‍💼</div>
+            <div>
+                <h2 style="color: white; margin: 0;">Consultor Quick Fix</h2>
+                <p style="color: #94a3b8; margin: 0.25rem 0 0;">Fale diretamente comigo para alinhar seu projeto.</p>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 2rem;">
+            <h3 style="color: #3b82f6; margin-bottom: 0.75rem;">Como funciona</h3>
+            <ul style="color: #cbd5e1; padding-left: 1rem; list-style: disc; margin: 0;">
+                <li style="margin-bottom: 0.75rem;">Converse em tempo real pelo chat.</li>
+                <li style="margin-bottom: 0.75rem;">Receba orientações personalizadas.</li>
+                <li style="margin-bottom: 0.75rem;">Agende uma reunião quando quiser.</li>
+            </ul>
+        </div>
+
+        <div style="background: #0f172a; padding: 1.5rem; border-radius: 16px; border: 1px solid #334155;">
+            <h3 style="color: #ffffff; margin-bottom: 0.75rem;">Entre em contato</h3>
+            <p style="color: #94a3b8; margin: 0.5rem 0;"><strong>E-mail:</strong> contato@quickfix.com</p>
+            <p style="color: #94a3b8; margin: 0.5rem 0;"><strong>WhatsApp:</strong> (11) 99999-9999</p>
+            <p style="color: #94a3b8; margin: 0.5rem 0;"><strong>Disponibilidade:</strong> Seg-Sex, 9h-18h</p>
+        </div>
+    </aside>
+
+    <main style="background: #1e293b; padding: 2rem; border-radius: 20px; border: 1px solid #334155; display: grid; gap: 1.5rem;">
+        <div>
+            <h1 style="color: white; margin: 0 0 0.75rem;">Converse com o consultor</h1>
+            <p style="color: #94a3b8; margin: 0;">Use o espaço abaixo para enviar suas dúvidas sobre o projeto, orçamento ou tecnologia.</p>
+        </div>
+        {% if mensagem_enviada %}
+        <div style="background: #0f172a; border: 1px solid #16a34a; color: #a7f3d0; padding: 1rem 1.25rem; border-radius: 16px;">
+            Sua solicitação foi recebida. Em breve entrarei em contato por e-mail.
+        </div>
+        {% endif %}
+
+        <div id="consultor-chat-card" style="background: #0f172a; border-radius: 18px; padding: 1.5rem; min-height: 420px; display: flex; flex-direction: column; gap: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <div>
+                    <h2 style="color: #ffffff; margin: 0; font-size: 1.4rem;">Chat com o consultor</h2>
+                    <p style="color: #94a3b8; margin: 0.35rem 0 0;">Respostas rápidas e direcionadas para seu negócio.</p>
+                </div>
+                <span style="background: #16a34a; color: white; padding: 0.45rem 0.85rem; border-radius: 999px; font-size: 0.85rem;">Online</span>
+            </div>
+
+            <div id="consultor-messages" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; padding-right: 0.25rem;">
+                <div style="align-self: flex-start; background: #111827; color: #e2e8f0; padding: 1rem 1.2rem; border-radius: 16px; max-width: 80%; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.1);">
+                    Olá! 👋 Sou seu consultor da Quick Fix. Em que posso ajudar você hoje?
+                </div>
+            </div>
+
+            <form id="consultor-form" style="display: grid; gap: 0.75rem;">
+                <input id="consultor-input" type="text" placeholder="Digite sua mensagem..." required style="width: 100%; padding: 1rem; border-radius: 14px; border: 1px solid #334155; background: #111827; color: white; font-family: inherit;">
+                <button id="consultor-send" type="submit" style="background: #3b82f6; color: white; padding: 1rem 1.2rem; border: none; border-radius: 14px; cursor: pointer; font-weight: bold;">Enviar mensagem</button>
+            </form>
+        </div>
+
+        <div style="background: #0f172a; padding: 1.5rem; border-radius: 18px; border: 1px solid #334155;">
+            <h3 style="color: #3b82f6; margin-bottom: 1rem;">Quero falar com você pessoalmente</h3>
+            <p style="color: #cbd5e1; margin-bottom: 1rem;">Preencha o formulário abaixo e eu retornarei com uma proposta de horário para conversar.</p>
+            <form method="POST" action="" style="display: grid; gap: 1rem;">
+                {% csrf_token %}
+                <input type="text" name="nome" placeholder="Seu nome" style="width: 100%; padding: 1rem; border-radius: 14px; border: 1px solid #334155; background: #111827; color: white; font-family: inherit;">
+                <input type="email" name="email" placeholder="Seu e-mail" style="width: 100%; padding: 1rem; border-radius: 14px; border: 1px solid #334155; background: #111827; color: white; font-family: inherit;">
+                <textarea name="mensagem" placeholder="Conte brevemente sua necessidade" rows="4" style="width: 100%; padding: 1rem; border-radius: 14px; border: 1px solid #334155; background: #111827; color: white; font-family: inherit; resize: vertical;"></textarea>
+                <button type="submit" style="background: #10b981; color: white; padding: 1rem; border: none; border-radius: 14px; cursor: pointer; font-weight: bold;">Solicitar retorno</button>
+            </form>
+        </div>
+    </main>
+</div>
+{% endblock %}

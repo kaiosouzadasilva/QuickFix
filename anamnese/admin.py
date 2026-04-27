@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Profissional, Projeto
+from .models import Profissional, OrdemServico, LaudoTecnico
 
 
 @admin.register(Profissional)
@@ -12,8 +12,8 @@ class ProfissionalAdmin(admin.ModelAdmin):
     get_username.short_description = 'Usuário'
 
 
-@admin.register(Projeto)
-class ProjetoAdmin(admin.ModelAdmin):
+@admin.register(OrdemServico)
+class OrdemServicoAdmin(admin.ModelAdmin):
     list_display = ('id', 'area', 'get_cliente', 'status', 'data_criacao')
     list_filter = ('status', 'area', 'data_criacao')
     search_fields = ('cliente__username', 'resumo_conversa')
@@ -22,3 +22,10 @@ class ProjetoAdmin(admin.ModelAdmin):
     def get_cliente(self, obj):
         return obj.cliente.username
     get_cliente.short_description = 'Cliente'
+
+
+@admin.register(LaudoTecnico)
+class LaudoTecnicoAdmin(admin.ModelAdmin):
+    list_display = ('ordem_servico', 'data_criacao')
+    search_fields = ('ordem_servico__id', 'texto_tecnico')
+    readonly_fields = ('data_criacao', 'data_atualizacao')

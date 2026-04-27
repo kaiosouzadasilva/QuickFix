@@ -3,17 +3,17 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.db.models import Avg
-from .models import Projeto, Profissional
+from .models import OrdemServico, Profissional
 
 def index(request):
     """Homepage principal"""
     profissionais_count = Profissional.objects.filter(disponivel=True).count()
-    projetos_total = Projeto.objects.count()
+    ordens_total = OrdemServico.objects.count()
     profissionais_online = Profissional.objects.filter(disponivel=True).count()
     
     context = {
         'profissionais_count': profissionais_count,
-        'projetos_total': projetos_total,
+        'projetos_total': ordens_total,
         'profissionais_online': profissionais_online,
     }
     return render(request, 'anamnese/index.html', context)
@@ -114,6 +114,8 @@ def login_view(request):
         
         if user is not None:
             login(request, user)
+            if Profissional.objects.filter(usuario=user).exists():
+                return redirect('dashboard_profissional')
             return redirect('dashboard_cliente')
         else:
             return render(request, 'anamnese/login.html', {'erro': 'Email ou senha inválidos'})
@@ -128,11 +130,8 @@ def registro_profissional(request):
         especialidade = request.POST.get('especialidade')
         bio = request.POST.get('bio')
         skills = request.POST.get('skills')
-        whatsapp = request.POST.get('whatsapp')
-        instagram = request.POST.get('instagram')
-        linkedin = request.POST.get('linkedin')
-        portfolio = request.POST.get('portfolio')
-        email_profissional = request.POST.get('email_profissional')
+        certificacoes = request.POST.get('certificacoes')
+        formacao = request.POST.get('formacao')
         senha = request.POST.get('senha')
         
         if User.objects.filter(email=email).exists():
@@ -154,30 +153,27 @@ def registro_profissional(request):
             especialidade=especialidade,
             bio=bio,
             skills=skills,
-            whatsapp=whatsapp,
-            instagram=instagram,
-            linkedin=linkedin,
-            portfolio=portfolio,
-            email_profissional=email_profissional,
+            certificacoes=certificacoes,
+            formacao=formacao,
         )
         
         login(request, user)
-        return redirect('dashboard_profissional')  # Assumindo que haverá um dashboard para profissional
+        return redirect('dashboard_profissional')
     
     return render(request, 'anamnese/registro_profissional.html')
 
 @login_required(login_url='login')
 def dashboard_cliente(request):
-    """Dashboard do cliente com seus projetos"""
-    meus_projetos = Projeto.objects.filter(cliente=request.user)
+    """Dashboard do cliente com suas ordens de serviço"""
+    minhas_ordens = OrdemServico.objects.filter(cliente=request.user)
     
     context = {
-        'projetos': meus_projetos,
-        'total_projetos': meus_projetos.count(),
-        'em_analise': meus_projetos.filter(status='ANALISE').count(),
-        'em_andamento': meus_projetos.filter(status='ANDAMENTO').count(),
-        'concluidos': meus_projetos.filter(status='CONCLUIDO').count(),
-        'projetos_concluidos': meus_projetos.filter(status='CONCLUIDO'),
+        'projetos': minhas_ordens,
+        'total_projetos': minhas_ordens.count(),
+        'em_analise': minhas_ordens.filter(status='AGUARDANDO_ANALISE').count(),
+        'em_andamento': minhas_ordens.filter(status='EM_ANDAMENTO').count(),
+        'concluidos': minhas_ordens.filter(status='CONCLUIDO').count(),
+        'projetos_concluidos': minhas_ordens.filter(status='CONCLUIDO'),
     }
     return render(request, 'anamnese/dashboard_cliente.html', context)
 
@@ -199,15 +195,15 @@ def questionario_dev(request, area_tipo):
         expectativa = request.POST.get('expectativa')
 
         # Gerar diagnóstico automático baseado nas respostas
-        projeto = Projeto.objects.create(
+        ordem_servico = OrdemServico.objects.create(
             cliente=request.user,
             area=area_tipo.upper(),
             resumo_conversa=f"OBJETIVO: {objetivo} | PÚBLICO: {publico} | INTEGRAÇÕES: {integracao} | EXPECTATIVA: {expectativa}",
-            status='ANALISE',
+            status='AGUARDANDO_ANALISE',
             complexidade=calcular_complexidade(objetivo, publico, integracao),
             prioridade=calcular_prioridade(expectativa),
         )
-        return redirect('diagnostico', projeto_id=projeto.id)
+        return redirect('diagnostico', projeto_id=ordem_servico.id)
     
     return render(request, 'anamnese/form_dev.html', {'area': area_tipo})
 
@@ -216,13 +212,13 @@ def resultado_diagnostico(request, projeto_id):
     if not request.user.is_authenticated:
         return redirect('login')
     
-    projeto = get_object_or_404(Projeto, id=projeto_id, cliente=request.user)
+    ordem_servico = get_object_or_404(OrdemServico, id=projeto_id, cliente=request.user)
     
     # Gerar estimativa automática
-    estimativa = gerar_estimativa(projeto)
+    estimativa = gerar_estimativa(ordem_servico)
     
     context = {
-        'projeto': projeto,
+        'projeto': ordem_servico,
         'titulo_entrega': "Plano Estratégico de Desenvolvimento",
         'estimativa': estimativa,
         'beneficios': [
@@ -231,25 +227,49 @@ def resultado_diagnostico(request, projeto_id):
             "Otimização de performance e segurança de dados."
         ]
     }
+    return render(request, 'anamnese/diagnostico.html', context)
+
+def consultor(request):
+    """Página de conversa direta com o consultor."""
+    mensagem_enviada = False
+    if request.method == 'POST':
+        mensagem_enviada = True
+    return render(request, 'anamnese/consultor.html', {
+        'mensagem_enviada': mensagem_enviada,
+    })
+
+@login_required(login_url='login')
+def dashboard_profissional(request):
+    profissional = get_object_or_404(Profissional, usuario=request.user)
+    ordens = OrdemServico.objects.filter(profissional_atribuido=profissional).order_by('-data_criacao')
+
+    context = {
+        'profissional': profissional,
+        'ordens': ordens,
+        'total_ordens': ordens.count(),
+        'concluidas': ordens.filter(status='CONCLUIDO').count(),
+    }
+    return render(request, 'anamnese/dashboard_profissional.html', context)
+
 @login_required(login_url='login')
 def avaliar_projeto(request, projeto_id):
-    """Avaliar projeto concluído"""
-    projeto = get_object_or_404(Projeto, id=projeto_id, cliente=request.user, status='CONCLUIDO')
+    """Avaliar ordem de serviço concluída"""
+    ordem_servico = get_object_or_404(OrdemServico, id=projeto_id, cliente=request.user, status='CONCLUIDO')
     
     if request.method == 'POST':
         avaliacao = request.POST.get('avaliacao')
         comentario = request.POST.get('comentario')
         
         if avaliacao:
-            projeto.avaliacao_cliente = int(avaliacao)
-            projeto.comentario_cliente = comentario
-            projeto.save()
+            ordem_servico.avaliacao_cliente = int(avaliacao)
+            ordem_servico.comentario_cliente = comentario
+            ordem_servico.save()
             
             # Atualizar rating do profissional
-            if projeto.profissional_atribuido:
-                profissional = projeto.profissional_atribuido
-                projetos_avaliados = Projeto.objects.filter(profissional_atribuido=profissional, status='CONCLUIDO', avaliacao_cliente__isnull=False)
-                novo_rating = projetos_avaliados.aggregate(Avg('avaliacao_cliente'))['avaliacao_cliente__avg'] or 5.0
+            if ordem_servico.profissional_atribuido:
+                profissional = ordem_servico.profissional_atribuido
+                ordens_avaliadas = OrdemServico.objects.filter(profissional_atribuido=profissional, status='CONCLUIDO', avaliacao_cliente__isnull=False)
+                novo_rating = ordens_avaliadas.aggregate(Avg('avaliacao_cliente'))['avaliacao_cliente__avg'] or 5.0
                 profissional.rating = round(novo_rating, 1)
                 profissional.save()
     
