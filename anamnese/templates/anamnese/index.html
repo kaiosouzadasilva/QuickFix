@@ -1,18 +1,30 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<section style="text-align: center; padding: 4rem 2rem; background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);">
+<section style="text-align: center;
+ padding: 4rem 2rem;
+ background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+ border-radius: 15px;
+ margin: 3rem auto;
+ transform: scale();">
     <div style="margin-top: 2rem;">
-        <span style="display: inline-block; background: #3b82f6; color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem; margin-bottom: 1rem;">
+        <span style="display: inline-block;
+        background: #3b82f6;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        width: 25%;">
             ⚡ Entrega rápida e qualidade garantida
         </span>
         <h1 style="font-size: 3.5rem; margin: 1rem 0; background: linear-gradient(135deg, #3b82f6, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
             Soluções Tecnológicas<br>Rápidas e Eficientes
         </h1>
-        <p style="color: #94a3b8; font-size: 1.1rem; margin-bottom: 2rem; max-width: 900px; margin-left: auto; margin-right: auto;">
+        <p style="color: #ffffff; font-size: 1.1rem; margin-bottom: 2rem; max-width: 900px; margin-left: auto; margin-right: auto;">
             Especialistas em manutenção, redes, desenvolvimento web e mobile.<br>Serviços personalizados para sua necessidade.
         </p>
-        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem;">
+        <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 3rem; box-sizing: border-box;">
             <a href="{% url 'servicos' %}" style="background: #3b82f6; color: white; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; gap: 0.5rem;">
                 Ver Serviços →
             </a>
@@ -38,7 +50,7 @@
     </div>
 </section>
 
-<section style="padding: 4rem 2rem; background: #0f172a;">
+<section style="padding: 4rem 2rem; background: #0f172a; border-radius: 15px ">
     <div style="max-width: 1200px; margin: 0 auto;">
         <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: white;">
             Status do Sistema
@@ -72,9 +84,18 @@
 <section style="padding: 4rem 2rem;">
     <div style="max-width: 1200px; margin: 0 auto;">
         <div style="text-align: center; margin-bottom: 3rem;">
-            <span style="background: #3b82f6; color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.85rem; display: inline-block; margin-bottom: 1rem;">Nossos Serviços</span>
-            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">O que fazemos de melhor</h2>
-            <p style="color: #94a3b8;">Oferecemos soluções completas em tecnologia com qualidade e agilidade</p>
+            <span style="background: #3b82f6;
+            color: white; 
+            padding: 0.5rem 1rem; 
+            border-radius: 20px; 
+            font-size: 0.85rem; 
+            display: inline-block; 
+            margin-bottom: 1rem;
+            border-width: 25px 5px;">Nossos Serviços</span>
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">O que fazemos de melhor pensando em nossos clientes</h2>
+            <p style="color: #94a3b8;">Oferecemos soluções completas em tecnologia com qualidade e agilidade. Atendimento presencial com garantia e transparência
+                Manutenção de computadores, redes, desenvolvimento web e mobile. Solicite um orçamento personalizado para seu projeto.</
+            </p>
         </div>
 
         <div class="grid-areas">
@@ -92,7 +113,7 @@
                 <span style="background: #334155; color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem;">2-5 dias</span>
             </a>
 
-            <a href="{% url 'form_dev' 'web' %}" style="background: #1e293b; padding: 2rem; border-radius: 15px; text-decoration: none; color: white; border: 1px solid #334155; transition: all 0.3s; display: block; cursor: pointer;">
+            <!-- <a href="{% url 'form_dev' 'web' %}" style="background: #1e293b; padding: 2rem; border-radius: 15px; text-decoration: none; color: white; border: 1px solid #334155; transition: all 0.3s; display: block; cursor: pointer;">
                 <div style="font-size: 2.5rem; color: #a78bfa; margin-bottom: 1rem;">💻</div>
                 <h3 style="margin-bottom: 0.5rem; font-size: 1.3rem;">Desenvolvimento Web</h3>
                 <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 1rem;">Sites moderno e responsivos</p>
@@ -104,12 +125,13 @@
                 <h3 style="margin-bottom: 0.5rem; font-size: 1.3rem;">Desenvolvimento Mobile</h3>
                 <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 1rem;">Apps iOS e Android</p>
                 <span style="background: #334155; color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem;">15-60 dias</span>
-            </a>
+            </a> -->
         </div>
     </div>
 </section>
 
-<section style="padding: 4rem 2rem; background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%); color: white; margin: 4rem 0;">
+<section style="padding: 4rem 2rem; background: linear-gradient(135deg, #1e293b 0%, #1e293b 100%); color: white; margin: 4rem 0;
+border-radius: 15px; border: 1px solid #334155;">
     <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
         <h2 style="font-size: 2rem; margin-bottom: 1rem;">Por que escolher a Quick Fix?</h2>
         <p style="margin-bottom: 2rem; opacity: 0.9;">Somos a melhor opção para suas soluções em tecnologia</p>
@@ -135,7 +157,7 @@
 </section>
 
 <section style="padding: 4rem 2rem;">
-    <div style="max-width: 800px; margin: 0 auto; background: linear-gradient(135deg, #3b82f6, #06b6d4); border-radius: 15px; padding: 2rem; text-align: center; color: white;">
+    <div style="max-width: 800px; margin: 0 auto; background: linear-gradient(135deg, #1e293b, #1e293b); border-radius: 15px; padding: 2rem; text-align: center; color: white; border: 1px solid #334155;">
         <h2 style="font-size: 1.8rem; margin-bottom: 1rem;">Pronto para começar?</h2>
         <p style="margin-bottom: 2rem; opacity: 0.9;">Faça login ou cadastre-se para solicitar orçamentos personalizados</p>
         
