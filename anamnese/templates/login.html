@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - QuickFix</title>
+    <link rel="stylesheet" href="{% static 'css/global.css' %}">
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login-page.css' %}">
+</head>
+<body>
+    <div class="login-page">
+        <!-- Background Elements -->
+        <div class="floating-circle floating-circle-1"></div>
+        <div class="floating-circle floating-circle-2"></div>
+        <div class="floating-circle floating-circle-3"></div>
+        
+        <div class="login-container">
+            <!-- Login Form Section -->
+            <div class="login-form-section">
+                <div class="login-form-header">
+                    <h1 class="login-form-title">Bem-vindo de volta</h1>
+                    <p class="login-form-subtitle">Faça login na sua conta para continuar</p>
+                </div>
+                
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+                
+                <form method="post" class="login-form">
+                    {% csrf_token %}
+                    
+                    <div class="login-form-group">
+                        <label for="id_username" class="login-form-label">Usuário</label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                            <div class="form-error">
+                                {% for error in form.username.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="login-form-group">
+                        <label for="id_password" class="login-form-label">Senha</label>
+                        {{ form.password }}
+                        {% if form.password.errors %}
+                            <div class="form-error">
+                                {% for error in form.password.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="login-form-actions">
+                        <label class="login-form-remember">
+                            <input type="checkbox" name="remember_me">
+                            <span>Lembrar de mim</span>
+                        </label>
+                        <a href="{% url 'password_reset' %}" class="login-form-forgot">Esqueceu a senha?</a>
+                    </div>
+                    
+                    <button type="submit" class="login-button">Entrar na conta</button>
+                </form>
+                
+                <div class="login-divider">ou</div>
+                
+                <div class="login-oauth-options">
+                    <a href="#" class="login-oauth-button">
+                        <span>G</span> Google
+                    </a>
+                    <a href="#" class="login-oauth-button">
+                        <span>M</span> Microsoft
+                    </a>
+                </div>
+                
+                <div class="login-register-link">
+                    Não tem conta? <a href="{% url 'register' %}">Registre-se aqui</a>
+                </div>
+            </div>
+            
+            <!-- Features Section -->
+            <div class="login-features-section">
+                <div class="login-feature-card">
+                    <div class="login-feature-icon blue">🔒</div>
+                    <h3 class="login-feature-title">Segurança</h3>
+                    <p class="login-feature-description">Seus dados são protegidos com criptografia de ponta a ponta</p>
+                </div>
+                
+                <div class="login-feature-card">
+                    <div class="login-feature-icon green">⚡</div>
+                    <h3 class="login-feature-title">Rápido</h3>
+                    <p class="login-feature-description">Acesso instantâneo a todas as suas informações e ferramentas</p>
+                </div>
+                
+                <div class="login-feature-card">
+                    <div class="login-feature-icon purple">📊</div>
+                    <h3 class="login-feature-title">Análise</h3>
+                    <p class="login-feature-description">Relatórios detalhados e análises em tempo real</p>
+                </div>
+                
+                <div class="login-feature-card">
+                    <div class="login-feature-icon orange">🤝</div>
+                    <h3 class="login-feature-title">Colaboração</h3>
+                    <p class="login-feature-description">Trabalhe em equipe de forma eficiente e organizada</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{% static 'js/dark-mode.js' %}"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 {% block content %}
 <section style="text-align: center;
  padding: 4rem 2rem;
- background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+ background: linear-gradient(135deg, rgba(239, 244, 251, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
  border-radius: 15px;
  margin: 3rem auto;
  transform: scale();">
@@ -21,14 +21,42 @@
         <h1 style="font-size: 3.5rem; margin: 1rem 0; background: linear-gradient(135deg, #3b82f6, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
             Soluções Tecnológicas<br>Rápidas e Eficientes
         </h1>
-        <p style="color: #ffffff; font-size: 1.1rem; margin-bottom: 2rem; max-width: 900px; margin-left: auto; margin-right: auto;">
+        <p style="color: #ffffff;font-size: 1.1rem;margin-bottom: 2rem;max-width: 900px;margin-left: auto;margin-right: auto;font-size: 25px;">
             Especialistas em manutenção, redes, desenvolvimento web e mobile.<br>Serviços personalizados para sua necessidade.
         </p>
         <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 3rem; box-sizing: border-box;">
-            <a href="{% url 'servicos' %}" style="background: #3b82f6; color: white; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; gap: 0.5rem;">
+            <a href="{% url 'servicos' %}" style="
+            background: #3b82f6;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 50%;
+            font-size: 25px;
+            display: flow;
+            margin: 15px 25px 10px;
+            ">
                 Ver Serviços →
             </a>
-            <a href="{% url 'profissionais' %}" style="background: white; color: #3b82f6; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; border: 2px solid #3b82f6; display: inline-flex; align-items: center; gap: 0.5rem;">
+
+            <a href="{% url 'profissionais' %}" style="background: white;
+                color: #3b82f6;
+                padding: 15px 20px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-weight: bold;
+                border: 2px solid #3b82f6;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                width: 50%;
+                font-size: 20px;
+                margin: 15px 25px 10px;
+                display: flow;">
                 👥 Ver Profissionais
             </a>
         </div>
@@ -52,7 +80,10 @@
 
 <section style="padding: 4rem 2rem; background: #0f172a; border-radius: 15px ">
     <div style="max-width: 1200px; margin: 0 auto;">
-        <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: white;">
+        <h2 style="text-align: center; 
+        font-size: 2.5rem; 
+        margin-bottom: 3rem; 
+        color: white;">
             Status do Sistema
         </h2>
         
@@ -60,7 +91,20 @@
             <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
                 <div style="width: 15px; height: 15px; background: #10b981; border-radius: 50%;"></div>
                 <span style="font-weight: bold; color: #1e293b;">Todos os serviços operacionais</span>
-                <span style="background: #10b981; color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.85rem; margin-left: auto;">✓ ONLINE</span>
+
+                
+                <span   span style="
+                background: #10b981;
+                color: white;
+                padding: 0.25rem 5.75rem 0.3rem;
+                border-radius: 20px;
+                font-size: 0.85rem;
+                margin-left: auto;
+                align-items: center;
+                width: 300px;
+                text-align: center;
+                /* margin: -20px 90px -20px; */
+                ">✓ ONLINE</span>            
             </div>
             
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2rem; margin-top: 2rem;">
@@ -84,14 +128,21 @@
 <section style="padding: 4rem 2rem;">
     <div style="max-width: 1200px; margin: 0 auto;">
         <div style="text-align: center; margin-bottom: 3rem;">
-            <span style="background: #3b82f6;
-            color: white; 
-            padding: 0.5rem 1rem; 
-            border-radius: 20px; 
-            font-size: 0.85rem; 
-            display: inline-block; 
+           <span style="
+            background: #3b82f6;
+            color: white;
+            padding: 0.5rem 0rem 0.5rem 0rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: block;
             margin-bottom: 1rem;
-            border-width: 25px 5px;">Nossos Serviços</span>
+            border-width: 25px 5px;
+            text-align: center;
+            margin: 10px 50px 0px 0px;
+            font-size: larger;
+            align-items: flex-end;
+            ">Nossos Serviços</span>
+
             <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">O que fazemos de melhor pensando em nossos clientes</h2>
             <p style="color: #94a3b8;">Oferecemos soluções completas em tecnologia com qualidade e agilidade. Atendimento presencial com garantia e transparência
                 Manutenção de computadores, redes, desenvolvimento web e mobile. Solicite um orçamento personalizado para seu projeto.</
